@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Age Calculator</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .container {
+        background: white;
+        width: 350px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      h1 {
+        margin-bottom: 15px;
+        font-size: 1.8rem;
+      }
+
+      input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        font-size: 1rem;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      input[type="date"]:focus {
+        border-color: #6e8efb;
+        box-shadow: 0 0 5px rgba(110, 142, 251, 0.6);
+      }
+
+      #calculate {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+        background: #6e8efb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.25s ease;
+        font-weight: 700;
+      }
+
+      #calculate:hover {
+        background: #5c7cea;
+      }
+
+      #result {
+        margin-top: 25px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Age Calculator</h1>
+
+      <label for="dob">Date of your birth:</label>
+      <input type="date" id="dob">
+
+      <input type="button" value="Calculate" id="calculate">
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      document.getElementById("calculate").addEventListener("click", function () {
+        const dob = document.getElementById("dob").value;
+
+        if (!dob) {
+          document.getElementById("result").innerText = "Please select a valid date.";
+          return;
+        }
+
+        const birthDate = new Date(dob);
+        const today = new Date();
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+          months--;
+          const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+          days += prevMonthDays;
+        }
+
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        document.getElementById("result").innerText =
+          `Your age is ${years} years, ${months} months, and ${days} days.`;
+      });
+    </script>
+  </body>
+</html>
